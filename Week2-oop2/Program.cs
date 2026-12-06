@@ -116,6 +116,89 @@
 
             #endregion
 
+            #region Part 5: Generation
+            #region 15. Using Enumerable.Range, generate the numbers 1 to 100 and print only the even numbers divisible by 5.
+            //var result = Enumerable.Range(1, 100);
+            //foreach (var i in result)
+            //    if (i%2==0 && i%5==0)
+            //    Console.WriteLine(i);
+
+            #endregion
+            #region 16. Using Enumerable.Repeat, create an array containing the word "LINQ" repeated 5 times.
+            //var result = Enumerable.Repeat("LINQ", 5);
+            //foreach (var i in result)
+            //        Console.WriteLine(i);
+
+            #endregion
+
+            #endregion
+
+            #region Part 6: Set Operators
+
+            #region 17. Given the sequences below, print Union, Intersect, Except and Concat, and write a comment explaining the difference between Union and Concat.
+            //var seq1 = Enumerable.Range(0, 20);
+            //var seq2 = Enumerable.Range(10, 20);
+            //var unionResult = seq1.Union(seq2);
+            //var intersectResult = seq1.Intersect(seq2);
+            //var exceptResult = seq1.Except(seq2);
+            //var concatResult = seq1.Concat(seq2);
+
+            //Console.WriteLine("unionResult");
+            //foreach (var item in unionResult)
+            //    Console.Write($"{item} ");
+
+            //Console.WriteLine("\nintersectResult");
+            //foreach (var item in intersectResult)
+            //    Console.Write($"{item} ");
+
+            //Console.WriteLine("\nexceptResult");
+            //foreach (var item in exceptResult)
+            //    Console.Write($"{item} ");
+
+            //Console.WriteLine("\nconcatResult");
+            //foreach (var item in concatResult)
+            //    Console.Write($"{item} ");
+            ////union gets all the elements in the two sequence without repeating any 
+            ////concat do the same thing but if an element exists in the two sequece it will keep both which means it will be repeated
+
+            #endregion
+
+            #region 18. Create two book lists that contain books identical in every property. Try a plain Intersect, explain why the result is empty, then fix it with a custom IEqualityComparer<Book>.
+            List<Book> BookList1 = [new Book { BookId = 1,  Title = "Dune", Genre = "Sci-Fi", Price = 14.99m, CopiesInStock = 12 },
+             new Book { BookId = 2,  Title = "Neuromancer", Genre = "Sci-Fi", Price = 11.50m, CopiesInStock = 0 },
+             new Book { BookId = 3,  Title = "Foundation", Genre = "Sci-Fi", Price = 13.25m, CopiesInStock = 7 },
+             ];
+            List<Book> BookList2 = [new Book { BookId = 1,  Title = "Dune", Genre = "Sci-Fi", Price = 14.99m, CopiesInStock = 12 },
+             new Book { BookId = 2,  Title = "Neuromancer", Genre = "Sci-Fi", Price = 11.50m, CopiesInStock = 0 },
+             new Book { BookId = 3,  Title = "Foundation", Genre = "Sci-Fi", Price = 13.25m, CopiesInStock = 7 },
+            ];
+
+            //var booksIntersect = BookList1.Intersect(BookList2);
+
+            //foreach (var item in booksIntersect)
+            //    Console.Write($"{item} ");
+            //the result is empty because it is a list of objects and that means it deals with its address in memory , not with its direct value
+            //not solved yet
+            #endregion
+            #region 19. Solve the same problem using IntersectBy on BookId.
+            //not solved yet
+
+            #endregion
+
+            #endregion
+
+            #region Part 7: Quantifiers & Zip
+
+            #region 20. Is there any book with price 0? Are all books priced above 0?
+
+            var priceZero = BookList.Where(b => b.Price == 0m).Count()==0? "No,there is no book with price 0" : "yes there are books with price 0";
+            Console.WriteLine(priceZero);
+
+            #endregion
+
+
+            #endregion
+
 
         }
     }
